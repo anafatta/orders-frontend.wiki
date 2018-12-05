@@ -1,3 +1,27 @@
+### Pedidos
+`app.get('/api/pedcab/estado/:est', pedcabController.findbyEstado);`<br/>
+Devuelve los pedidos en un estado en particular
+
+`app.get('/api/pedcab/vendedor/:ven/estado/:est', pedcabController.findbyEstadoxVen);`<br/>
+Devuelve los pedidos de un vendedor en un estado determinado.<br/>
+<br/>
+Los estados que nos interesan son:<br/>
+
+* 0 - Pendiente de aprobación por ventas (Verifica principalmente los precios). Una vez aprobado pasa a estado 2.
+* 1 - Espera ( en general esperando que llegue un contenedor cuando llegue pasa nuevamente a estado 0)
+* 2 - Pendiente de aprobación por créditos y cobranzas (revisa ctacte y saldos) Una vez aprobado pasa a estado 4
+* 4 - Pendiente de Preparación, una vez enviado a preparar al deposito pasa a estado 5
+* 5 - En preparación en deposito.
+* 10 - Rechazado 
+
+
+### Ctas. Ctes. Clientes
+`app.get('/api/ctacli/cli/:id_cli', ctacliController.getCtaPenxCli);`<br/>
+Este devuelve la cuenta pendiente de un cliente.
+
+`app.get('/api/ctacli/cli/:id_cli/:fve', ctacliController.getCtaPenxCli);`<br/>
+Este devuelve la cuenta pendiente de un cliente vencida al :fve (fecha de vencimiento)<br/>
+
 ### Packings
 `app.get('/api/packings/id/:id_art', packingController.getPackingxArt);`<br/>
 Devuelve los packing para el articulo :id_art.
